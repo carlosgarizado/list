@@ -28,7 +28,6 @@
     <preference name="BackupWebStorage" value="none" />
     <preference name="SplashScreenBackgroundColor" value="#FFFFFF" />
 
-    <!-- ANDROID -->
     <platform name="android">
 
         <preference name="Scheme" value="https" />
@@ -63,8 +62,9 @@
 
     </platform>
 
-    <!-- IOS -->
     <platform name="ios">
+
+        <preference name="deployment-target" value="13.0" />
 
         <preference name="Scheme" value="app" />
         <preference name="Hostname" value="localhost" />

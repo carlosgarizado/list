@@ -18,33 +18,20 @@ jobs:
           node-version: '24'
           cache: 'npm'
 
-      - name: Verify environment
-        run: |
-          node -v
-          npm -v
-          xcodebuild -version
-          xcode-select -p
+      - name: Verify Xcode
+        run: xcodebuild -version
 
       - name: Install dependencies
         run: npm ci
 
       - name: Build Angular
-        run: |
-          npx ng build app --configuration production --base-href ./
-          test -f www/index.html
+        run: npx ng build app --configuration production --base-href ./
 
-      - name: Add Cordova iOS
+      - name: Add Cordova iOS platform
         run: npx cordova platform add ios@8.0.0
 
       - name: Prepare iOS
         run: npx cordova prepare ios
-
-      - name: Verify iOS project
-        run: |
-          ls -la platforms/ios
-          npx cordova plugin ls
-          xcodebuild -list \
-            -workspace platforms/ios/App.xcworkspace
 
       - name: Build iOS without signing
         run: |
@@ -54,10 +41,10 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -derivedDataPath "$PWD/ios-build" \
+            -derivedDataPath ios-build \
+            IPHONEOS_DEPLOYMENT_TARGET=13.0 \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
             build
 
       - name: Generate unsigned IPA
