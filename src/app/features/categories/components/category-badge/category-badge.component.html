@@ -1,0 +1,4 @@
+<ion-badge class="category-badge" [attr.data-color]="category()?.color ?? 'neutral'">
+  <app-icon [name]="categoryIcon()" />
+  {{ category()?.name ?? 'Sin categoría' }}
+</ion-badge>

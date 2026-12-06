@@ -1,0 +1,24 @@
+<ion-card class="summary" aria-label="Progreso de tareas">
+  <ion-card-content>
+    <app-icon class="summary-icon" name="check" />
+    <ion-grid class="summary-body">
+      <ion-row class="summary-label">
+        <ion-col
+          ><ion-text>{{ completed() }} de {{ total() }} completadas</ion-text></ion-col
+        >
+        <ion-col size="auto"
+          ><ion-note>{{ percentage() }}%</ion-note></ion-col
+        >
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <ion-progress-bar
+            [value]="percentage() / 100"
+            aria-label="Tareas completadas"
+            [attr.aria-valuetext]="completed() + ' de ' + total() + ' completadas'"
+          />
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-card-content>
+</ion-card>

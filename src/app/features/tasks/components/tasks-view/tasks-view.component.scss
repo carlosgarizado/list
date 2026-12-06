@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+.list-caption {
+  align-items: center;
+  margin-block: 8px 12px;
+}
+.list-caption ion-col {
+  padding: 0;
+}
+.list-caption ion-note {
+  font-size: 11px;
+  color: var(--list-muted);
+}
+ion-list {
+  background: transparent;
+  padding: 0;
+}
+app-task-card + app-task-card {
+  margin-top: 9px;
+}
+
+.pagination {
+  --background: transparent;
+  margin-top: 18px;
+}
+.pagination ion-title {
+  font-size: 13px;
+  text-align: center;
+}
+
+.task-search {
+  --background: #f1edf9;
+  --border-radius: 24px;
+  --box-shadow: none;
+  --color: #211a2e;
+  --placeholder-color: #81768f;
+  --placeholder-opacity: 1;
+  --icon-color: var(--ion-color-primary);
+  --clear-button-color: var(--ion-color-primary);
+
+  padding: 0;
+  min-height: 44px;
+  margin: 12px 0 16px;
+  font-size: 14px;
+}
+@media (max-width: 360px) {
+  .list-caption ion-col:last-child {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  margin-block: 20px 8px;
+}
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+ion-radio {
+  --color: var(--category-swatch);
+  --color-checked: var(--category-ink);
+  --border-radius: 50%;
+  min-width: 40px;
+  min-height: 44px;
+}
+ion-radio::part(container) {
+  width: 32px;
+  height: 32px;
+  background: var(--category-swatch);
+  border-radius: 50%;
+}
+ion-radio[aria-checked='true']::part(container) {
+  outline: 2px solid var(--category-ink);
+  outline-offset: 3px;
+}
+ion-radio.ion-focused::part(container) {
+  outline: 3px solid var(--list-text);
+  outline-offset: 4px;
+}
+.danger-button {
+  margin-top: 14px;
+}

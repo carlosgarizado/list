@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+ion-card {
+  --background: #f0e7ff;
+  --color: var(--list-text);
+  margin: 0;
+  box-shadow: none;
+  border-radius: 18px;
+}
+ion-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 18px;
+}
+.summary-icon {
+  box-sizing: content-box;
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border: 2px solid var(--ion-color-primary);
+  color: var(--ion-color-primary);
+  border-radius: 50%;
+}
+.summary-body {
+  padding: 0 0 0 16px;
+  border-left: 1px solid #d9bfff;
+  min-width: 0;
+}
+ion-col {
+  padding: 0;
+}
+.summary-label {
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+ion-note {
+  color: #6e4b9a;
+  font-size: 12px;
+  font-weight: 400;
+}
+ion-progress-bar {
+  --background: #ddc6ff;
+  --progress-background: var(--ion-color-primary);
+  height: 9px;
+  border-radius: 20px;
+}

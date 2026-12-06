@@ -1,0 +1,55 @@
+<ion-header class="ion-no-border sheet-header">
+  <ion-toolbar>
+    <ion-title id="task-form-title" role="heading" aria-level="2">Nueva tarea</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" aria-label="Cerrar nueva tarea" (click)="cancelled.emit()">
+        <app-icon name="close" slot="icon-only" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="sheet-content">
+  <form [formGroup]="taskForm" (ngSubmit)="submitTask()">
+    <ion-list class="form-fields" lines="none">
+      <ion-input
+        formControlName="title"
+        label="Tarea"
+        labelPlacement="stacked"
+        fill="outline"
+        placeholder="¿Qué quieres hacer?"
+        [maxlength]="maxLength"
+        autocomplete="off"
+        helperText="Un paso pequeño también cuenta."
+        errorText="Escribe el nombre de la tarea."
+      />
+      <ion-select
+        formControlName="categoryId"
+        label="Categoría"
+        labelPlacement="stacked"
+        fill="outline"
+        interface="alert"
+        [interfaceOptions]="categorySelectOptions"
+        cancelText="Cancelar"
+        okText="Seleccionar"
+      >
+        <ion-select-option value="">Sin categoría</ion-select-option>
+        @for (category of categories(); track category.id) {
+          <ion-select-option [value]="category.id">{{ category.name }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-list>
+    @if (errorMessage()) {
+      <ion-text color="danger" class="form-error" role="alert">{{ errorMessage() }}</ion-text>
+    }
+    <ion-button class="sheet-submit" expand="block" type="submit">Guardar tarea</ion-button>
+    <ion-button
+      class="cancel-button"
+      expand="block"
+      fill="clear"
+      color="medium"
+      type="button"
+      (click)="cancelled.emit()"
+      >Cancelar</ion-button
+    >
+  </form>
+</ion-content>

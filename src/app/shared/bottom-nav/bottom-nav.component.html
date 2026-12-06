@@ -1,0 +1,10 @@
+<ion-tab-bar aria-label="Navegación principal">
+  <ion-tab-button tab="tasks" [selected]="activeTab() === 'tasks'" (click)="tabSelected.emit('tasks')">
+    <app-icon name="check" />
+    <ion-label>Mis tareas</ion-label>
+  </ion-tab-button>
+  <ion-tab-button tab="categories" [selected]="activeTab() === 'categories'" (click)="tabSelected.emit('categories')">
+    <app-icon name="layers" />
+    <ion-label>Categorías</ion-label>
+  </ion-tab-button>
+</ion-tab-bar>

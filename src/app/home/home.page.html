@@ -1,0 +1,47 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="brand-toolbar">
+    <ion-title class="brand" aria-label="list">
+      <app-icon name="check" class="brand-mark" />list<ion-text color="primary">.</ion-text>
+    </ion-title>
+    <ion-note slot="end" class="brand-caption">Tu día, a tu ritmo</ion-note>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-grid class="page-width">
+    <ion-row>
+      <ion-col class="page-content">
+        <ion-text class="eyebrow"
+          >{{ activeTab() === 'tasks' ? 'UN PASO A LA VEZ' : 'CADA COSA EN SU LUGAR' }}</ion-text
+        >
+        <ion-text><h1>{{ activeTab() === 'tasks' ? 'Mis tareas' : 'Categorías' }}</h1></ion-text>
+        <ion-note class="page-subtitle"
+          >{{ activeTab() === 'tasks' ? 'Haz espacio para lo que importa.' : 'Un poco de orden, más claridad.'
+          }}</ion-note
+        >
+        @if (store.errorMessage()) {
+        <ion-card class="error-banner" role="alert">
+          <ion-card-content>
+            <ion-text color="danger">{{ store.errorMessage() }}</ion-text>
+            <ion-button fill="clear" size="small" color="danger" (click)="store.reload()">Volver a intentar</ion-button>
+          </ion-card-content>
+        </ion-card>
+        } @if (activeTab() === 'tasks') {
+        <app-tasks-view (announced)="announcement.set($event)" />
+        } @else {
+        <app-categories-view (announced)="announcement.set($event)" />
+        }
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  @if (activeTab() === 'tasks') {
+  <ion-fab class="floating-action" slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button aria-label="Nueva tarea" (click)="tasksView()?.openTaskForm()"
+      ><app-icon name="plus"
+    /></ion-fab-button>
+  </ion-fab>
+  }
+</ion-content>
+<ion-footer class="ion-no-border">
+  <app-bottom-nav [activeTab]="activeTab()" (tabSelected)="activeTab.set($event)" />
+</ion-footer>
+<ion-text class="visually-hidden" aria-live="polite" role="status">{{ announcement() }}</ion-text>

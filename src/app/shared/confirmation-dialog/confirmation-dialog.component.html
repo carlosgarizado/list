@@ -1,0 +1,20 @@
+<ion-header class="ion-no-border sheet-header">
+  <ion-toolbar>
+    <ion-title [id]="headingId()" role="heading" aria-level="2">{{ title() }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" aria-label="Cerrar confirmación" (click)="cancelled.emit()">
+        <app-icon name="close" slot="icon-only" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="sheet-content">
+  <ion-text class="confirmation-copy">{{ description() }}</ion-text>
+  @if (errorMessage()) {
+    <ion-text color="danger" class="form-error" role="alert">{{ errorMessage() }}</ion-text>
+  }
+  <ion-button class="danger-button" expand="block" (click)="confirmed.emit()">{{ confirmLabel() }}</ion-button>
+  <ion-button class="cancel-button" expand="block" fill="clear" color="medium" (click)="cancelled.emit()">{{
+    cancelLabel()
+  }}</ion-button>
+</ion-content>

@@ -1,0 +1,85 @@
+@if (showProgressSummary()) {
+<app-progress-summary [completed]="store.completedCount()" [total]="store.tasks().length" />
+}
+
+<app-category-filter [categories]="store.categories()" [selectedCategoryId]="selectedCategoryId()"
+  (categorySelected)="selectCategory($event)" />
+
+<ion-searchbar class="task-search" placeholder="Buscar tareas..." aria-label="Buscar tareas" [value]="searchTerm()"
+  [debounce]="300" (ionInput)="searchTasks($event.detail.value ?? '')" />
+
+
+@if (filteredTasks().length) {
+<ion-row class="list-caption">
+  <ion-col>
+    <ion-note>
+      {{ filteredTasks().length }} {{ filteredTasks().length === 1 ? 'tarea' : 'tareas' }}
+    </ion-note>
+  </ion-col>
+  <ion-col size="auto">
+    <ion-note>Todo empieza con un paso</ion-note>
+  </ion-col>
+</ion-row>
+
+<ion-list class="task-list" aria-label="Tareas">
+  @for (task of visibleTasks(); track task.id) {
+  <app-task-card [task]="task" [category]="store.categoryMap().get(task.categoryId ?? '') ?? null"
+    (taskToggled)="toggleTask($event)" (taskDeleted)="taskToDelete.set($event)" />
+  }
+</ion-list>
+
+@if (pageCount() > 1) {
+<ion-toolbar class="pagination" aria-label="Páginas de tareas">
+  <ion-buttons slot="start">
+    <ion-button [disabled]="visiblePage() === 1" (click)="currentPage.set(visiblePage() - 1)">
+      Anterior
+    </ion-button>
+  </ion-buttons>
+
+  <ion-title aria-live="polite">
+    {{ visiblePage() }} / {{ pageCount() }}
+  </ion-title>
+
+  <ion-buttons slot="end">
+    <ion-button [disabled]="visiblePage() === pageCount()" (click)="currentPage.set(visiblePage() + 1)">
+      Siguiente
+    </ion-button>
+  </ion-buttons>
+</ion-toolbar>
+}
+} @else if (searchTerm().trim()) {
+<app-empty-state title="No encontramos tareas"
+  description="Intenta buscar con otras palabras o selecciona otra categoría.">
+  <ion-button class="empty-action" fill="outline" (click)="searchTasks('')">
+    Limpiar búsqueda
+  </ion-button>
+</app-empty-state>
+} @else {
+<app-empty-state [title]="store.tasks().length ? 'Un espacio libre' : 'Tu próximo paso empieza aquí'" [description]="
+      store.tasks().length
+        ? 'Todavía no hay tareas en esta categoría. Puedes agregar una o explorar las demás.'
+        : 'Agrega tu primera tarea y disfruta de ir completando una cosa a la vez.'
+    ">
+  <ion-button class="empty-action" (click)="openTaskForm()">
+    <app-icon name="plus" slot="start" />
+    Crear tarea
+  </ion-button>
+</app-empty-state>
+}
+
+<ion-modal class="form-modal" [isOpen]="taskModalOpen()" [initialBreakpoint]="1" [breakpoints]="[0, 1]" [handle]="true"
+  aria-labelledby="task-form-title" (didDismiss)="taskModalOpen.set(false)">
+  <ng-template>
+    <app-task-form [categories]="store.categories()" [errorMessage]="formError()" (saved)="saveTask($event)"
+      (cancelled)="taskModalOpen.set(false)" />
+  </ng-template>
+</ion-modal>
+
+<ion-modal class="form-modal confirmation-modal" [isOpen]="taskToDelete() !== null" [initialBreakpoint]="1"
+  [breakpoints]="[0, 1]" [handle]="true" aria-labelledby="delete-task-title" (didDismiss)="taskToDelete.set(null)">
+  <ng-template>
+    <app-confirmation-dialog headingId="delete-task-title" title="¿Eliminar tarea?"
+      [description]="deletionDescription()" confirmLabel="Sí, eliminar tarea" [errorMessage]="store.errorMessage()"
+      (confirmed)="confirmTaskDeletion()" (cancelled)="taskToDelete.set(null)" />
+  </ng-template>
+</ion-modal>

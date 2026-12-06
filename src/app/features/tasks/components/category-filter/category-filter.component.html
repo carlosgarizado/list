@@ -1,0 +1,14 @@
+<ion-segment
+  [scrollable]="true"
+  [value]="selectedCategoryId()"
+  aria-label="Filtrar tareas por categoría"
+  (ionChange)="selectCategory($event)"
+>
+  <ion-segment-button value="all"><ion-label>Todas</ion-label></ion-segment-button>
+  @for (category of categories(); track category.id) {
+    <ion-segment-button [value]="category.id"
+      ><ion-label>{{ category.name }}</ion-label></ion-segment-button
+    >
+  }
+  <ion-segment-button value="uncategorized"><ion-label>Sin categoría</ion-label></ion-segment-button>
+</ion-segment>

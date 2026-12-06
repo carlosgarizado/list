@@ -1,0 +1,13 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.confirmation-copy {
+  display: block;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--list-muted);
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}

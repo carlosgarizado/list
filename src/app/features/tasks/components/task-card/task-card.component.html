@@ -1,0 +1,22 @@
+<ion-item class="task-card" [class.completed]="task().completed" lines="none" role="listitem">
+  <ion-checkbox
+    slot="start"
+    [checked]="task().completed"
+    [attr.aria-label]="task().title"
+    (ionChange)="taskToggled.emit(task().id)"
+  />
+  <ion-label>
+    <ion-text class="task-title">{{ task().title }}</ion-text>
+    <app-category-badge [category]="category()" />
+  </ion-label>
+  <ion-button
+    slot="end"
+    fill="clear"
+    color="medium"
+    class="icon-button delete-task"
+    [attr.aria-label]="'Eliminar tarea ' + task().title"
+    (click)="taskDeleted.emit(task())"
+  >
+    <app-icon name="trash" slot="icon-only" />
+  </ion-button>
+</ion-item>

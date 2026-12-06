@@ -1,0 +1,56 @@
+<ion-header class="ion-no-border sheet-header">
+  <ion-toolbar>
+    <ion-title id="category-form-title" role="heading" aria-level="2">{{
+      category() ? 'Editar categoría' : 'Nueva categoría'
+    }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" aria-label="Cerrar categoría" (click)="cancelled.emit()">
+        <app-icon name="close" slot="icon-only" />
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="sheet-content">
+  <form [formGroup]="categoryForm" (ngSubmit)="submitCategory()">
+    <ion-list class="form-fields" lines="none">
+      <ion-input
+        formControlName="name"
+        label="Nombre"
+        labelPlacement="stacked"
+        fill="outline"
+        placeholder="Por ejemplo, Trabajo"
+        [maxlength]="maxLength"
+        autocomplete="off"
+        [helperText]="'Hasta ' + maxLength + ' caracteres.'"
+        errorText="Escribe un nombre para la categoría."
+      />
+    </ion-list>
+    <ion-text id="category-color-label" class="field-label">Color</ion-text>
+    <ion-radio-group formControlName="color" aria-labelledby="category-color-label" class="color-picker">
+      @for (color of colors; track color) {
+        <ion-radio [value]="color" [attr.data-color]="color" [attr.aria-label]="colorLabels[color]" />
+      }
+    </ion-radio-group>
+    @if (errorMessage()) {
+      <ion-text color="danger" class="form-error" role="alert">{{ errorMessage() }}</ion-text>
+    }
+    <ion-button class="sheet-submit" expand="block" type="submit">{{
+      category() ? 'Guardar cambios' : 'Crear categoría'
+    }}</ion-button>
+    @if (category()) {
+      <ion-button class="danger-button" expand="block" type="button" (click)="deletionRequested.emit()">
+        <app-icon name="trash" slot="start" />Eliminar categoría
+      </ion-button>
+    } @else {
+      <ion-button
+        class="cancel-button"
+        expand="block"
+        fill="clear"
+        color="medium"
+        type="button"
+        (click)="cancelled.emit()"
+        >Cancelar</ion-button
+      >
+    }
+  </form>
+</ion-content>

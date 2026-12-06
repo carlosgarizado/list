@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+ion-badge {
+  --background: var(--category-tint);
+  --color: var(--category-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 650;
+  border-radius: 6px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+app-icon {
+  width: 13px;
+  height: 13px;
+}

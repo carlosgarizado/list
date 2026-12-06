@@ -1,0 +1,155 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+ion-button {
+  --border-radius: 12px;
+  --box-shadow: none;
+  min-height: 44px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: normal;
+}
+ion-button app-icon[slot='start'] {
+  margin-inline-end: 8px;
+}
+ion-button.icon-button {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  min-width: 44px;
+  margin: 0;
+}
+ion-button.danger-button {
+  --background: #ffe7ec;
+  --color: #b41832;
+  --background-hover: #ffd6df;
+  --background-activated: #ffd6df;
+}
+ion-button.cancel-button {
+  margin-top: 10px;
+}
+ion-button.sheet-submit {
+  margin-top: 30px;
+}
+ion-modal.form-modal {
+  --height: min(540px, 90%);
+  --width: min(100%, 520px);
+  --border-radius: 24px 24px 0 0;
+  --box-shadow: 0 -8px 40px #24143c15;
+  --backdrop-opacity: 0.42;
+}
+ion-modal.confirmation-modal {
+  --height: min(340px, 90%);
+}
+ion-modal.form-modal::part(handle) {
+  width: 42px;
+  height: 5px;
+  background: #c9c3d3;
+  top: 11px;
+}
+.sheet-header {
+  padding-top: 26px;
+  background: var(--list-surface);
+}
+.sheet-header ion-toolbar {
+  --background: var(--list-surface);
+  --padding-start: 24px;
+  --padding-end: 14px;
+}
+.sheet-header ion-title {
+  padding-inline: 0;
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  font-weight: 800;
+  white-space: normal;
+}
+.sheet-header ion-button {
+  --color: var(--list-muted);
+}
+ion-content.sheet-content {
+  --background: var(--list-surface);
+  --padding-top: 18px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  --padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.form-fields {
+  display: grid;
+  gap: 22px;
+  padding: 0;
+  background: transparent;
+}
+.form-fields ion-input,
+.form-fields ion-select {
+  --border-color: #d9d3e3;
+  --border-radius: 9px;
+  --highlight-color-focused: var(--ion-color-primary);
+  font-size: 16px;
+}
+.form-error {
+  display: block;
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+[data-color='purple'] {
+  --category-tint: #efe4ff;
+  --category-ink: #6911dc;
+  --category-swatch: #bd8bff;
+}
+[data-color='orange'] {
+  --category-tint: #ffeadc;
+  --category-ink: #97411b;
+  --category-swatch: #ffd4af;
+}
+[data-color='green'] {
+  --category-tint: #dff6e8;
+  --category-ink: #187243;
+  --category-swatch: #b8efcd;
+}
+[data-color='blue'] {
+  --category-tint: #e3f0ff;
+  --category-ink: #235f9b;
+  --category-swatch: #bfdfff;
+}
+[data-color='pink'] {
+  --category-tint: #ffe6ed;
+  --category-ink: #a42d56;
+  --category-swatch: #ffbacd;
+}
+[data-color='yellow'] {
+  --category-tint: #fff3d4;
+  --category-ink: #835b08;
+  --category-swatch: #ffe091;
+}
+[data-color='neutral'] {
+  --category-tint: #f0edf4;
+  --category-ink: #696272;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

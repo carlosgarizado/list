@@ -1,0 +1,10 @@
+<ion-card class="empty-state">
+  <ion-card-header>
+    <app-icon class="empty-art" name="spark" />
+    <ion-card-title role="heading" aria-level="2">{{ title() }}</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-text class="description">{{ description() }}</ion-text>
+    <ng-content />
+  </ion-card-content>
+</ion-card>

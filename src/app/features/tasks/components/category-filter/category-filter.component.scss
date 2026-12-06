@@ -1,0 +1,32 @@
+:host {
+  display: block;
+  padding-block: 22px 16px;
+}
+ion-segment {
+  --background: transparent;
+  justify-content: flex-start;
+  gap: 8px;
+}
+ion-segment-button {
+  --background: #f6f1ff;
+  --background-checked: var(--ion-color-primary);
+  --color: #514561;
+  --color-checked: white;
+  --border-radius: 24px;
+  --indicator-color: transparent;
+  --indicator-box-shadow: none;
+  --padding-start: 17px;
+  --padding-end: 17px;
+  min-width: fit-content;
+  min-height: 38px;
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: normal;
+  border: 1px solid #eae1f7;
+  border-radius: 24px;
+  overflow: hidden;
+}
+ion-label {
+  margin-block: 8px;
+}

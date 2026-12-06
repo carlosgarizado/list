@@ -1,0 +1,19 @@
+<ion-item class="category-card" lines="none" role="listitem">
+  <ion-thumbnail slot="start" class="category-icon" [attr.data-color]="category().color">
+    <app-icon [name]="categoryIcon()" />
+  </ion-thumbnail>
+  <ion-label>
+    <ion-text class="category-name">{{ category().name }}</ion-text>
+    <ion-note>{{ taskCount() }} {{ taskCount() === 1 ? 'tarea' : 'tareas' }}</ion-note>
+  </ion-label>
+  <ion-button
+    slot="end"
+    fill="clear"
+    color="medium"
+    class="icon-button"
+    [attr.aria-label]="'Editar categoría ' + category().name"
+    (click)="categoryEdited.emit(category())"
+  >
+    <app-icon name="more" slot="icon-only" />
+  </ion-button>
+</ion-item>

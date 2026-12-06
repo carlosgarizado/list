@@ -1,0 +1,33 @@
+@if (store.categories().length > 0) {
+<ion-list class="category-list" aria-label="Categorías">
+  @for (category of store.categories(); track category.id) {
+  <app-category-card [category]="category" [taskCount]="store.categoryCounts().get(category.id) ?? 0"
+    (categoryEdited)="openCategoryForm($event)" />
+  }
+</ion-list>
+} @else {
+<app-empty-state title="No tienes categorías" description="Crea una categoría para organizar tus tareas." />
+}
+
+<ion-button class="new-category" expand="block" (click)="openCategoryForm()">
+  <app-icon name="plus" slot="start" />
+  Nueva categoría
+</ion-button>
+
+<ion-note class="local-note">
+  Tus categorías se guardan en este dispositivo.
+</ion-note>
+
+<ion-modal class="form-modal" [isOpen]="categoryModalOpen()" [initialBreakpoint]="1" [breakpoints]="[0, 1]"
+  [handle]="true" aria-labelledby="category-form-title" (didDismiss)="categoryModalOpen.set(false)">
+  <ng-template>
+    @if (deletionPending()) {
+    <app-confirmation-dialog headingId="category-form-title" title="¿Eliminar categoría?"
+      [description]="deletionDescription()" confirmLabel="Sí, eliminar categoría" cancelLabel="Volver"
+      [errorMessage]="formError()" (confirmed)="confirmCategoryDeletion()" (cancelled)="deletionPending.set(false)" />
+    } @else {
+    <app-category-form [category]="editedCategory()" [errorMessage]="formError()" (saved)="saveCategory($event)"
+      (cancelled)="categoryModalOpen.set(false)" (deletionRequested)="deletionPending.set(true)" />
+    }
+  </ng-template>
+</ion-modal>
